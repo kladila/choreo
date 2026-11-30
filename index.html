@@ -15,7 +15,6 @@
         <script src="js/primitives/choreographie.js"></script>
         <script src="js/math/viewport.js"></script>
         <script src="js/math/utils.js"></script>
-        <script src="js/ballroom.js"></script>
         <script src="js/parkett.js"></script>
         <script src="js/label.js"></script>
         <script src="js/graphEditor.js"></script>
@@ -101,9 +100,9 @@
             if (choreoInfo) {
                 choreo = Choreographie.load(choreoInfo);
             } else {
-                const b1 = new Instruction([new Point(1, 1), new Point(-1, 1), new Point(2, 0)], 2.0);
-                const b2 = new Instruction([new Point(-1, 1), new Point(2, 0), new Point(1, 1)], 4.0);
-                const b3 = new Instruction([new Point(2, 0), new Point(1, 1),new Point(-1, 1)], 1.0);
+                const b1 = new Instruction([new Position("c1", 1, 1), new Position("c2", -1, 1), new Position("c3", 2, 0)], 2.0);
+                const b2 = new Instruction([new Position("c1", -1, 1), new Position("c2", 2, 0), new Position("c3", 1, 1)], 4.0);
+                const b3 = new Instruction([new Position("c1", 2, 0), new Position("c2", 1, 1),new Position("c3", -1, 1)], 1.0);
                 const lw1 = new Dance("Walzer", [b1, b2, b3]);
                 choreo = new Choreographie("Breakaway", [lw1]);
             }
