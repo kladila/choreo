@@ -100,9 +100,9 @@
             if (choreoInfo) {
                 choreo = Choreographie.load(choreoInfo);
             } else {
-                const b1 = new Instruction([new Position("c1", 1, 1), new Position("c2", -1, 1), new Position("c3", 2, 0)], 2.0);
-                const b2 = new Instruction([new Position("c1", -1, 1), new Position("c2", 2, 0), new Position("c3", 1, 1)], 4.0);
-                const b3 = new Instruction([new Position("c1", 2, 0), new Position("c2", 1, 1),new Position("c3", -1, 1)], 1.0);
+                const b1 = new Instruction("Start", [new Position("c1", 1, 1), new Position("c2", -1, 1), new Position("c3", 2, 0)], 0);
+                const b2 = new Instruction("Position 1", [new Position("c1", -1, 1), new Position("c2", 2, 0), new Position("c3", 1, 1)], 4000);
+                const b3 = new Instruction("Position 2", [new Position("c1", 2, 0), new Position("c2", 1, 1),new Position("c3", -1, 1)], 1000);
                 const lw1 = new Dance("Walzer", [b1, b2, b3]);
                 choreo = new Choreographie("Breakaway", [lw1]);
             }
