@@ -93,7 +93,6 @@ class GraphEditor {
         if (!this.enabled) {
             return;
         }
-        
         this.graph.draw(this.ctx);
         if (this.hovered) {
             this.hovered.draw(this.ctx, { fill: true });

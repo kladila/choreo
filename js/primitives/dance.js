@@ -13,7 +13,7 @@ class Dance {
     }
 
     ends() {
-        return this.bilder.slice(-1)[0].positionen;
+        return this.bilder.length > 0 ? this.bilder.slice(-1)[0].positionen : new Array();
     }
 
     update(time, ends) {
@@ -27,6 +27,7 @@ class Dance {
                 pos++;
             } else {
                 //console.log("Position " + (pos + 1) + ": " + bild.toString());
+                bildNameLbl.innerHTML = bild.name;
                 bild.update(time, ends);
                 break;
             }
