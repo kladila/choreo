@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 Nr;Leader;Follower;Farbe;Farbcode
 1;"Tim/Chris";"Janice/Merle";"weiß";"white";
 2;"Martin";"Anja L";"orange";"orange"
@@ -7,14 +6,4 @@ Nr;Leader;Follower;Farbe;Farbcode
 5;"Susanna/Moritz";"Frauke/Sarah";"pink";"#f3c";
 6;"Rainer H/Hans-Peter";"Dagmar/Claudia";"lila";"voilett";
 7;"Rainer G";"Sylvia";"schwarz";"black";
-=======
-Nr;Leader;Follower;Farbe;Farbcode
-1;"Tim/Chris";"Janice/Merle";"weiß";"white";
-2;"Martin";"Anja L";"orange";"orange"
-3;"KDL";"Anja U";"blau";"blue";
-4;"Ole";"Franzi";"gelb";"yellow";
-5;"Susanna/Moritz";"Frauke/Sarah";"pink";"#f3c";
-6;"Rainer H/Hans-Peter";"Dagmar/Claudia";"lila";"voilett";
-7;"Rainer G";"Sylvia";"schwarz";"black";
->>>>>>> f1b2186920bd7a5783c9475651465ff8168abafc
 8;"Andreas";"Doris/Lara";"grün";"green";

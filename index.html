@@ -57,11 +57,10 @@
         <script>
             async function loadPairs() {
                 const response = await fetch("Input/Paare.txt");
-                const paareData = await response.text();
-
-                return paareData;
+                const paareText = await response.text();
+                return paareText;
             }
-
+            
             ballroomCanvas.width = 800;
             ballroomCanvas.height = 600;
             const ctx = ballroomCanvas.getContext("2d");
@@ -76,6 +75,18 @@
 
             const graph = new Graph([p1, p2, p3, p4], [s1, s2, s3]);
             const viewport = new Viewport(ballroomCanvas);
+            const graphEditor = new GraphEditor(viewport, graph);
+            const player = new Player();
+            const editors = {
+                "graph": {
+                    editor: graphEditor,
+                    button: graphBtn
+                },
+                "player": {
+                    editor: player,
+                    button: playBtn
+                }
+            };
 
             const parkett = new Parkett();
             
@@ -111,20 +122,8 @@
                 const lw1 = new Dance("Walzer", [b1, b2, b3]);
                 choreo = new Choreographie("Breakaway", [lw1]);
             }
+            player.choreo = choreo;
             playTimeInput.max = choreo.dauer();
-
-            const graphEditor = new GraphEditor(viewport, graph);
-            const player = new Player(choreo);
-            const editors = {
-                "graph": {
-                    editor: graphEditor,
-                    button: graphBtn
-                },
-                "player": {
-                    editor: player,
-                    button: playBtn
-                }
-            };
             
             /* CLEAR */
             function clearCanvas() {
@@ -216,6 +215,16 @@
             }
 
             function skipTo(timeStamp) {
+                /*
+                stop();
+                play();
+                clearCanvas();
+                update(0);
+                update(Number.parseFloat(timeStamp));
+                stop();
+                draw();
+                ctx.restore();
+                */
                 clearCanvas();
                 player.skipTo(timeStamp);
                 draw();
