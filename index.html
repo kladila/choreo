@@ -55,6 +55,12 @@
             <button id="stopBtn" onclick="stop()">⏹️</button>
         </div>
         <script>
+            async function loadPairs() {
+                const response = await fetch("Input/Paare.txt");
+                const paareText = await response.text();
+                return paareText;
+            }
+            
             ballroomCanvas.width = 800;
             ballroomCanvas.height = 600;
             const ctx = ballroomCanvas.getContext("2d");
