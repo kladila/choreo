@@ -1,3 +1,262 @@
+<<<<<<< HEAD
+<!DOCTYPE html>
+<html>
+    <head>
+        <title> TiK Standard Formation - Grundgerüst </title>
+        <link rel="stylesheet" href="styles.css"/>
+        <link rel="icon" type="image/x-icon" href="src/favicon.ico">
+        <link rel="apple-touch-icon" sizes="180x180" href="src/apple-touch-icon.png">
+        <link rel="icon" type="image/png" sizes="32x32" href="src/favicon-32x32.png">
+        <link rel="icon" type="image/png" sizes="16x16" href="src/favicon-16x16.png">
+        <link rel="manifest" href="site.webmanifest">
+        <script src="js/math/graph.js"></script>
+        <script src="js/primitives/point.js"></script>
+        <script src="js/primitives/segment.js"></script>
+        <script src="js/primitives/line.js"></script>
+        <script src="js/primitives/couple.js"></script>
+        <script src="js/primitives/dancer.js"></script>
+        <script src="js/primitives/position.js"></script>
+        <script src="js/primitives/instruction.js"></script>
+        <script src="js/primitives/dance.js"></script>
+        <script src="js/primitives/choreographie.js"></script>
+        <script src="js/math/viewport.js"></script>
+        <script src="js/math/utils.js"></script>
+        <script src="js/parkett.js"></script>
+        <script src="js/label.js"></script>
+        <script src="js/graphEditor.js"></script>
+        <script src="js/player.js"></script>
+    </head>
+    <body>
+        <h1 id="title">TiK Standard Formation <label id="choreoLabel"></label></h1>
+        <canvas id="ballroomCanvas"></canvas>
+        <label id="tanzLabel"></label> - <label id="bildLabel"></label>
+        <div id="controls">
+            <!-- Schiebe-Regler Player -->
+            <input type="range" id="playTimeInput" min="0" max="100" oninput="skipTo(this.value)" onchange="skipTo(this.value)"/>
+            <label id="playTimeValue" class="output-label">0:00</label>
+            <label id="danceNameLbl" class="output-label"><i>Tanz</i></label>
+            <label id="bildNameLbl" class="output-label"><i>Bild</i></label>
+            <br/>
+            <br/>
+            <!-- Control Buttons -->
+            <button id="saveBtn" onclick="save()">💾</button>
+            <label for="fileInput" class="file-input-label">
+                📂
+                <input 
+                    type="file"
+                    id="fileInput"
+                    accept=".choreo"
+                    onchange="load(event)"/>
+            </label>
+            &nbsp;
+            <button id="graphBtn" onclick="setMode('graph')">✏️</button>
+            <button id="playBtn" onclick="setMode('player');play()">▶️</button>
+            <button id="pauseBtn" onclick="pause()">⏸️</button>
+            <button id="toggleBtn">⏯️</button>
+            <button id="stopBtn" onclick="stop()">⏹️</button>
+        </div>
+        <script>
+            async function loadPairs() {
+                const response = await fetch("Input/Paare.txt");
+                const paareData = await response.text();
+
+                return paareData;
+            }
+
+            ballroomCanvas.width = 800;
+            ballroomCanvas.height = 600;
+            const ctx = ballroomCanvas.getContext("2d");
+
+            const p1 = new Point(2, 2);
+            const p2 = new Point(5, 2);
+            const p3 = new Point(4, 4);
+            const p4 = new Point(1, 3);
+            const s1 = new Segment(p1, p2);
+            const s2 = new Segment(p1, p3);
+            const s3 = new Segment(p1, p4);
+
+            const graph = new Graph([p1, p2, p3, p4], [s1, s2, s3]);
+            const viewport = new Viewport(ballroomCanvas);
+
+            const parkett = new Parkett();
+            
+            //const couples = [c1, c2, c3, c4, c5, c6, c7, c8];
+            const paare = new Map();
+            paare.set("c1", new Couple("c1", new Dancer("Tim/Chris"), new Dancer("Janice/Merle"), "white"));
+            paare.set("c2", new Couple("c2", new Dancer("Martin"), new Dancer("Anja L"), "orange"));
+            paare.set("c3", new Couple("c3", new Dancer("KDL"), new Dancer("Anja U"), "blue"));
+            paare.set("c4", new Couple("c4", new Dancer("Ole"), new Dancer("Franzi"), "yellow"));
+            paare.set("c5", new Couple("c5", new Dancer("Susanna/Moritz"), new Dancer("Frauke/Sarah"), "#f3c"));
+            paare.set("c6", new Couple("c6", new Dancer("Rainer H/Hans-Peter"), new Dancer("Dagmar/Claudia"), "blueviolet"));
+            paare.set("c7", new Couple("c7", new Dancer("Rainer G"), new Dancer("Sylvia"), "black"));
+            paare.set("c8", new Couple("c8", new Dancer("Andreas"), new Dancer("Doris/Lara"), "green"));
+            
+            /*
+            c4.position = new Point(0, 2);
+            c5.position = new Point(-2, 0);
+            c6.position = new Point(-1, -1);
+            c7.position = new Point(0, -2);
+            c8.position = new Point(1, -1);
+            */
+
+            const choreoString = localStorage.getItem("choreo");
+            const choreoInfo = choreoString ? JSON.parse(choreoString) : null;
+            
+            let choreo = null;
+            if (choreoInfo) {
+                choreo = Choreographie.load(choreoInfo);
+            } else {
+                const b1 = new Instruction("Start", [new Position("c1", 1, 1), new Position("c2", -1, 1), new Position("c3", 2, 0)], 0);
+                const b2 = new Instruction("Position 1", [new Position("c1", -1, 1), new Position("c2", 2, 0), new Position("c3", 1, 1)], 4000);
+                const b3 = new Instruction("Position 2", [new Position("c1", 2, 0), new Position("c2", 1, 1),new Position("c3", -1, 1)], 1000);
+                const lw1 = new Dance("Walzer", [b1, b2, b3]);
+                choreo = new Choreographie("Breakaway", [lw1]);
+            }
+            playTimeInput.max = choreo.dauer();
+
+            const graphEditor = new GraphEditor(viewport, graph);
+            const player = new Player(choreo);
+            const editors = {
+                "graph": {
+                    editor: graphEditor,
+                    button: graphBtn
+                },
+                "player": {
+                    editor: player,
+                    button: playBtn
+                }
+            };
+            
+            /* CLEAR */
+            function clearCanvas() {
+                ctx.clearRect(0, 0, ballroomCanvas.width, ballroomCanvas.height);
+                ctx.save();
+                ctx.scale(viewport.zoom, viewport.zoom);
+                ctx.translate(viewport.offset.x, viewport.offset.y);
+            }
+
+            /* DRAW */
+            function draw() {
+                /* Zeichne Parkett */
+                parkett.draw(ctx);
+
+                /* Zeichne jedes Paar */
+                for(const [id, couple] of paare) {
+                    couple.draw(ctx);
+                }
+            }
+
+            setMode("player");
+            animate();
+
+            function animate(time = 0.0) {
+                //console.log(time);
+                clearCanvas();
+                player.update(time);
+                draw();
+
+                graphEditor.display();
+                ctx.restore();
+                requestAnimationFrame(animate);
+            }
+
+            function play() {
+                player.play();
+            }
+
+            function pause() {
+                player.pause();
+            }
+
+            function stop() {
+                player.stop();
+            }
+
+            function save() {
+                const element = document.createElement("a");
+                element.setAttribute(
+                    "href",
+                    "data:application/json;charset=utf-8," + 
+                        encodeURIComponent(JSON.stringify(choreo))
+                );
+
+                const fileName = "name.choreo";
+                element.setAttribute("download", fileName);
+
+                element.click();
+
+                localStorage.setItem("choreo", JSON.stringify(choreo));
+                alert("Gespeichert.");
+            }
+
+            function load(event) {
+                const file = event.target.files[0];
+
+                if (!file) {
+                    alert("Keine Datei gewählt.");
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.readAsText(file);
+
+                reader.onload = (evt) => {
+                    const fileContent = evt.target.result;
+                    let jsonData;
+                    try {
+                        jsonData = JSON.parse(fileContent);
+                    }
+                    catch (ex) {
+                        alert(ex);
+                        return;
+                    }
+                    choreo = Choreographie.load(jsonData);
+                    localStorage.setItem("choreo", JSON.stringify(choreo));
+                    location.reload();
+                };
+            }
+
+            function skipTo(timeStamp) {
+                clearCanvas();
+                player.skipTo(timeStamp);
+                draw();
+                ctx.restore();
+            }
+
+            function disableButtons() {
+                graphBtn.style.backgroundColor = "gray";
+                graphBtn.style.filter = "grayscale(100%)";
+                graphEditor.disable();
+
+                playBtn.style.backgroundColor = "gray";
+                playBtn.style.filter = "grayscale(100%)";
+                pauseBtn.style.backgroundColor = "gray";
+                pauseBtn.style.filter = "grayscale(100%)";
+                toggleBtn.style.backgroundColor = "gray";
+                toggleBtn.style.filter = "grayscale(100%)";
+                stopBtn.style.backgroundColor = "gray";
+                stopBtn.style.filter = "grayscale(100%)";
+                player.disable();
+            }
+
+            function setMode(mode) {
+                disableButtons();
+                switch (mode) {
+                    case "graph":
+                        graphBtn.style.backgroundColor = "white";
+                        graphBtn.style.filter = "";
+                        graphEditor.enable();
+                        break;
+                    case "player":
+                        playBtn.style.backgroundColor = "white";
+                        playBtn.style.filter = "";
+                        player.enable();
+                        break;
+                }
+            }
+        </script>
+    </body>
+=======
 <!DOCTYPE html>
 <html>
     <head>
@@ -258,4 +517,5 @@
             }
         </script>
     </body>
+>>>>>>> f1b2186920bd7a5783c9475651465ff8168abafc
 </html>
