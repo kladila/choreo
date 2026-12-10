@@ -4,6 +4,11 @@ class Graph {
         this.segments = segments;
     }
 
+    clear() {
+        this.points.length = 0;
+        this.segments.length = 0;
+    }
+    
     addPoint(point) {
         this.points.push(point);
     }

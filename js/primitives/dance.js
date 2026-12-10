@@ -16,7 +16,16 @@ class Dance {
         return this.bilder.length > 0 ? this.bilder.slice(-1)[0].positionen : new Array();
     }
 
-    update(time, ends) {
+    update(now, prevEnds) {
+        let [bild, time, ends] = this.getBildAt(now, prevEnds);
+        if (bild) {
+            //console.log("Position " + (pos + 1) + ": " + bild.toString());
+            bildNameLbl.innerHTML = bild.name;
+            bild.update(time, ends);
+        }   
+    }   
+
+    getBildAt(time, ends) {
         let pos = 0;
         let bild = null;
         while(pos < this.bilder.length) {
@@ -26,11 +35,9 @@ class Dance {
                 time -= bild.dauer;
                 pos++;
             } else {
-                //console.log("Position " + (pos + 1) + ": " + bild.toString());
-                bildNameLbl.innerHTML = bild.name;
-                bild.update(time, ends);
-                break;
+                return [bild, time, ends];
             }
         }
+        return [null, 0, null];
     }
 }

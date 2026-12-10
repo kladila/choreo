@@ -1,6 +1,7 @@
 class Player {
-    constructor(choreo) {
+    constructor(choreo, audio) {
         this.choreo = choreo;
+        this.audio = audio;
         this.running = false;
         this.startTime = null;
         this.pausedAt = null;
@@ -11,6 +12,7 @@ class Player {
     }
 
     disable() {
+        this.running = false;
     }
     
     /* UPDATE */
@@ -19,13 +21,9 @@ class Player {
             this.startTime = time;
             return;
         }
-        let timeStamp = time - this.startTime;
-        //console.debug("Now: " + timeStamp);
-        playTimeInput.value = timeStamp;
-        let seconds = Math.floor(timeStamp / 1000);
-        playTimeValue.innerText = (seconds - (seconds %= 60)) / 60 + (9 < seconds ? ":" : ":0") + seconds;
+        this.currentTime = time - this.startTime;
 
-        let result = choreo.update(timeStamp);
+        let result = choreo.update(this.currentTime * 1000);
 
         if(!result) {
             this.stop();
@@ -33,27 +31,54 @@ class Player {
         }
     }
 
-    skipTo(timeStamp) {
+    fastSeek(time) {
         this.running = true;
-        this.update(this.startTime + Number.parseFloat(timeStamp));
+        this.update(this.startTime + time);
         this.pause();
     }
 
 
     play() {
+        if (this.running) {
+            return;
+        }
+        if(this.choreo.audio) {
+            this.audio.src = this.choreo.audio;
+            this.audio.play();
+        }
         if (this.pausedAt) {
             this.startTime -= this.pausedAt;
+            this.audio.currentTime = this.pausedAt;
             this.pausedAt = null;
         }
         this.running = true;
     }
 
     pause() {
-        this.pausedAt = Number.parseFloat(playTimeInput.value);
+        this.pausedAt = this.currentTime;
+        this.audio.pause();
         this.running = false;
     }
 
     stop() {
+        this.pausedAt = null;
+        this.audio.pause();
         this.running = false;
+    }
+
+    display() {
+        if (this.running) {
+            document.title = document.title.replace(/-.*/g, "- " + this.choreo.name);
+            choreoLabel.innerText = " - " + this.choreo.name;
+
+        } else {
+            document.title = document.title.replace(/-.*/g, "- Grundgerüst");
+            choreoLabel.innerText = " - " + this.choreo.name + " (PAUSE)";
+        }
+        if (this.currentTime) {
+            playTimeInput.value = this.currentTime * 1000;
+            let seconds = Math.floor(this.currentTime);
+            playTimeValue.innerText = (seconds - (seconds %= 60)) / 60 + (9 < seconds ? ":" : ":0") + seconds;
+        }
     }
 }

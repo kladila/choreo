@@ -1,11 +1,12 @@
 class Choreographie {
-    constructor(name, dances) {
+    constructor(name, dances, audio = null) {
         this.name = name;
+        this.audio = audio;
         this.dances = dances;
     }
 
     static load(info) {
-        return new Choreographie(info.name, info.dances.map((d) => Dance.load(d)));
+        return new Choreographie(info.name, info.dances.map((d) => Dance.load(d)), info.audio);
     }
 
     dauer() {
@@ -13,23 +14,31 @@ class Choreographie {
     }
 
     update(now) {
+        let [dance, time, ends] = this.getDanceAt(now);
+        if (dance) {
+            danceNameLbl.innerHTML = dance.name;
+            dance.update(time, ends);
+            return true;
+        }
+        return false;
+    }
+
+    getDanceAt(time) {
         let pos = 0;
         let dance = null;
-        let ends = null;
+        let ends = new Array();
+
         while(pos < this.dances.length) {
             dance = this.dances[pos];
-            if (now > dance.dauer()) {
-                now -= dance.dauer();
+            if (time > dance.dauer()) {
+                time -= dance.dauer();
                 ends = dance.ends();
                 pos++;
             } else {
-                //console.log("Tanz " + (pos + 1) + ": " + dance.name);
-                danceNameLbl.innerHTML = dance.name;
-                dance.update(now, ends);
-                return true;
+                return [dance, time, ends];
             }
         }
-        return false;
+        return [null, 0, ends];
     }
 
     display() {

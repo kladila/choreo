@@ -11,6 +11,8 @@ class Couple {
 
     draw(ctx) {
         ctx.save();
+
+        
         ctx.translate(this.position.x, this.position.y);
         ctx.scale(1/50, 1/50);
         

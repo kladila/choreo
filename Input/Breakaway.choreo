@@ -1,5 +1,6 @@
 {
     "name":"Breakaway",
+    "audio":"Input/Musik Breakaway_Kiel_2BL.mp3",
     "dances":[
         {
             "name":"QS 1",
@@ -94,9 +95,9 @@
                     "dauer":0
                 },
                 {
-                    "name":"Quadrat",
+                    "name":"Outside Spin",
                     "positionen":[
-                        {"id":"c8","x":-7,"y":0.75,"figure":"Outside Spin"},
+                        {"id":"c8","x":-7,"y":0.75},
                         {"id":"c3","x":-7,"y":2.25},
                         {"id":"c6","x":-7,"y":3.75},
                         {"id":"c7","x":-5.5,"y":0.75}, 
@@ -108,9 +109,9 @@
                     "dauer":2000
                 },
                 {
-                    "name":"Quadrat",
+                    "name":"Federschritt",
                     "positionen":[
-                        {"id":"c8","x":-4.5,"y":-2.5,"figure":"Federschritt"},
+                        {"id":"c8","x":-4.5,"y":-2.5},
                         {"id":"c3","x":-4.5,"y":0},
                         {"id":"c6","x":-4.5,"y":2.5},
                         {"id":"c7","x":-2,"y":-2.5}, 
@@ -122,9 +123,9 @@
                     "dauer":2000
                 },
                 {
-                    "name":"Quadrat",
+                    "name":"Fallaway",
                     "positionen":[
-                        {"id":"c8","x":-2.5,"y":-2.5,"figure":"Fallaway"},
+                        {"id":"c8","x":-2.5,"y":-2.5},
                         {"id":"c3","x":-2.5,"y":0},
                         {"id":"c6","x":-2.5,"y":2.5},
                         {"id":"c7","x":-0,"y":-2.5}, 
@@ -136,16 +137,16 @@
                     "dauer":2000
                 },
                 {
-                    "name":"Quadrat",
+                    "name":"3er-Schritt",
                     "positionen":[
-                        {"id":"c8","x":-2.5,"y":2,"figure":"3er-Schritt"},
+                        {"id":"c8","x":-2.5,"y":2},
                         {"id":"c3","x":-3.75,"y":3.25},
                         {"id":"c6","x":-2.5,"y":4.5},
                         {"id":"c7","x":-1.25,"y":3.25}, 
-                        {"id":"c4","x":1.25,"y":0.75,"figure":"Linksdrehung+Check"}, 
-                        {"id":"c1","x":2.5,"y":-0.5}, 
-                        {"id":"c5","x":3.75,"y":0.75}, 
-                        {"id":"c2","x":2.5,"y":2}
+                        {"id":"c4","x":1.25,"y":-3.25}, 
+                        {"id":"c1","x":2.5,"y":-4.5}, 
+                        {"id":"c5","x":3.75,"y":-3.25}, 
+                        {"id":"c2","x":2.5,"y":-2}
                     ],
                     "dauer":2000
                 }            
@@ -160,21 +161,23 @@
                         {"id":"c8","x":-2.5,"y":2},
                         {"id":"c3","x":-3.75,"y":3.25},
                         {"id":"c6","x":-2.5,"y":4.5},
-                        {"id":"c7","x":-1.25,"y":3.25}, 
-                        {"id":"c4","x":1.25,"y":0.75}, 
-                        {"id":"c1","x":2.5,"y":-0.5}, 
-                        {"id":"c5","x":3.75,"y":0.75}, 
-                        {"id":"c2","x":2.5,"y":2}
+                        {"id":"c7","x":-1.25,"y":3.25},
+ 
+                        {"id":"c4","x":1.25,"y":-3.25}, 
+                        {"id":"c1","x":2.5,"y":-4.5}, 
+                        {"id":"c5","x":3.75,"y":-3.25}, 
+                        {"id":"c2","x":2.5,"y":-2}
                     ],
                     "dauer":0
                 },                
                 {
-                    "name":"Raute",
+                    "name":"zur Raute",
                     "positionen":[
                         {"id":"c8","x":-2.5,"y":2.75},
                         {"id":"c3","x":-3.75,"y":4},
                         {"id":"c6","x":-2.5,"y":5.25},
-                        {"id":"c7","x":-1.25,"y":4}, 
+                        {"id":"c7","x":-1.25,"y":4},
+ 
                         {"id":"c4","x":1.25,"y":0}, 
                         {"id":"c1","x":2.5,"y":-1.25}, 
                         {"id":"c5","x":3.75,"y":0}, 
@@ -183,12 +186,13 @@
                     "dauer":500
                 },
                 {
-                    "name":"Raute",
+                    "name":"Raute L/R",
                     "positionen":[
                         {"id":"c8","x":2.5,"y":2.75},
                         {"id":"c3","x":1.25,"y":4},
                         {"id":"c6","x":2.5,"y":5.25},
-                        {"id":"c7","x":3.75,"y":4}, 
+                        {"id":"c7","x":3.75,"y":4},
+ 
                         {"id":"c4","x":-3.75,"y":0}, 
                         {"id":"c1","x":-2.5,"y":-1.25}, 
                         {"id":"c5","x":-1.25,"y":0}, 
@@ -197,12 +201,13 @@
                     "dauer":3000
                 },
                 {
-                    "name":"Quadrat",
+                    "name":"zum Quadrat",
                     "positionen":[
                         {"id":"c8","x":3.75,"y":2.0},
                         {"id":"c3","x":2.5,"y":2.0},
                         {"id":"c6","x":2.5,"y":3.25},
                         {"id":"c7","x":3.75,"y":3.25}, 
+
                         {"id":"c4","x":-3.75,"y":0.75}, 
                         {"id":"c1","x":-2.5,"y":0.75}, 
                         {"id":"c5","x":-2.5,"y":2}, 
@@ -211,12 +216,13 @@
                     "dauer":1000
                 },
                 {
-                    "name":"Quadrat [Ecke]",
+                    "name":"Quadrat V/Z",
                     "positionen":[
                         {"id":"c8","x":3.75,"y":-4.5},
                         {"id":"c3","x":2.5,"y":-4.5},
                         {"id":"c6","x":2.5,"y":-3.25},
-                        {"id":"c7","x":3.75,"y":-3.25}, 
+                        {"id":"c7","x":3.75,"y":-3.25},
+ 
                         {"id":"c4","x":-3.75,"y":3.25}, 
                         {"id":"c1","x":-2.5,"y":3.25}, 
                         {"id":"c5","x":-2.5,"y":4.5}, 
@@ -225,12 +231,13 @@
                     "dauer":3000
                 },
                 {
-                    "name":"Quadrat [Ende]",
+                    "name":"Quadrat R/L",
                     "positionen":[
                         {"id":"c8","x":-1.75,"y":-4.5},
                         {"id":"c3","x":-3,"y":-4.5},
                         {"id":"c6","x":-3,"y":-3.25},
                         {"id":"c7","x":-1.75,"y":-3.25}, 
+
                         {"id":"c4","x":1.75,"y":3.25}, 
                         {"id":"c1","x":3,"y":3.25}, 
                         {"id":"c5","x":3,"y":4.5}, 
@@ -693,66 +700,116 @@
                 {
                     "name":"Trennung Reihe",
                     "positionen":[
-                        {"id":"c6","x":-2.25,"y":-1.5},
-                        {"id":"c8","x":-0.75,"y":0},
-                        {"id":"c1","x":-3.75,"y":0},
-                        {"id":"c5","x":-2.25,"y":1.5},
-                        {"id":"c3","x":2.25,"y":-1.5},
-                        {"id":"c4","x":3.75,"y":0},
-                        {"id":"c2","x":0.75,"y":0},
-                        {"id":"c7","x":2.25,"y":1.5}
+                        {"id":"c6","x":-3,"y":-1.5},
+                        {"id":"c8","x":-1.5,"y":0},
+                        {"id":"c1","x":-4.5,"y":0},
+                        {"id":"c5","x":-3,"y":1.5},
+
+                        {"id":"c3","x":3,"y":-1.5},
+                        {"id":"c4","x":4.5,"y":0},
+                        {"id":"c2","x":1.5,"y":0},
+                        {"id":"c7","x":3,"y":1.5}
                     ],
-                    "dauer":4750
+                    "dauer":3250
+                },
+                {
+                    "name":"Trennung Reihe (Pause)",
+                    "positionen":[
+                        {"id":"c6","x":-3,"y":-1.5},
+                        {"id":"c8","x":-1.5,"y":0},
+                        {"id":"c1","x":-4.5,"y":0},
+                        {"id":"c5","x":-3,"y":1.5},
+
+                        {"id":"c3","x":3,"y":-1.5},
+                        {"id":"c4","x":4.5,"y":0},
+                        {"id":"c2","x":1.5,"y":0},
+                        {"id":"c7","x":3,"y":1.5}
+                    ],
+                    "dauer":1500
                 },
                 {
                     "name":"Battle links",
                     "positionen":[
-                        {"id":"c1","x":-4.5,"y":0,"figure":"Battle links"},
-                        {"id":"c6","x":-3,"y":-1.5,"figure":"Battle links"},
-                        {"id":"c8","x":-1.5,"y":0,"figure":"Battle links"},
-                        {"id":"c5","x":-3,"y":1.5,"figure":"Battle links"},
+                        {"id":"c1","x":-6,"y":0,"figure":"Battle links"},
+                        {"id":"c6","x":-4.5,"y":-1.5,"figure":"Battle links"},
+                        {"id":"c8","x":-3,"y":0,"figure":"Battle links"},
+                        {"id":"c5","x":-4.5,"y":1.5,"figure":"Battle links"},
+
                         {"id":"c2","x":0,"y":0,"figure":"Battle links"},
                         {"id":"c3","x":1.5,"y":-1.5,"figure":"Battle links"},
                         {"id":"c7","x":1.5,"y":1.5,"figure":"Battle links"},
                         {"id":"c4","x":3,"y":0,"figure":"Battle links"}
                     ],
-                    "dauer":2850
+                    "dauer":850
+                },
+                {
+                    "name":"Battle links",
+                    "positionen":[
+                        {"id":"c1","x":-6,"y":0,"figure":"Battle links"},
+                        {"id":"c6","x":-4.5,"y":-1.5,"figure":"Battle links"},
+                        {"id":"c8","x":-3,"y":0,"figure":"Battle links"},
+                        {"id":"c5","x":-4.5,"y":1.5,"figure":"Battle links"},
+
+                        {"id":"c2","x":0,"y":0,"figure":"Battle links"},
+                        {"id":"c3","x":1.5,"y":-1.5,"figure":"Battle links"},
+                        {"id":"c7","x":1.5,"y":1.5,"figure":"Battle links"},
+                        {"id":"c4","x":3,"y":0,"figure":"Battle links"}
+                    ],
+                    "dauer":2000
                 },
                 {
                     "name":"Battle rechts",
                     "positionen":[
-                        {"id":"c1","x":-3.75,"y":0,"figure":"Battle rechts"},
-                        {"id":"c6","x":-2.25,"y":-1.5,"figure":"Battle rechts"},
-                        {"id":"c8","x":-0.75,"y":0,"figure":"Battle rechts"},
-                        {"id":"c5","x":-2.25,"y":1.5,"figure":"Battle rechts"},
-                        {"id":"c2","x":0.75,"y":0,"figure":"Battle rechts"},
-                        {"id":"c3","x":2.25,"y":-1.5,"figure":"Battle rechts"},
-                        {"id":"c7","x":2.25,"y":1.5,"figure":"Battle rechts"},
-                        {"id":"c4","x":3.75,"y":0,"figure":"Battle rechts"}
+                        {"id":"c1","x":-4.5,"y":0,"figure":"Battle rechts"},
+                        {"id":"c6","x":-3,"y":-1.5,"figure":"Battle rechts"},
+                        {"id":"c8","x":-1.5,"y":0,"figure":"Battle rechts"},
+                        {"id":"c5","x":-3,"y":1.5,"figure":"Battle rechts"},
+
+                        {"id":"c2","x":1.5,"y":0,"figure":"Battle rechts"},
+                        {"id":"c3","x":3,"y":-1.5,"figure":"Battle rechts"},
+                        {"id":"c7","x":3,"y":1.5,"figure":"Battle rechts"},
+                        {"id":"c4","x":4.5,"y":0,"figure":"Battle rechts"}
                     ],
-                    "dauer":2850
+                    "dauer":850
+                },
+                {
+                    "name":"Battle rechts",
+                    "positionen":[
+                        {"id":"c1","x":-4.5,"y":0,"figure":"Battle rechts"},
+                        {"id":"c6","x":-3,"y":-1.5,"figure":"Battle rechts"},
+                        {"id":"c8","x":-1.5,"y":0,"figure":"Battle rechts"},
+                        {"id":"c5","x":-3,"y":1.5,"figure":"Battle rechts"},
+
+                        {"id":"c2","x":1.5,"y":0,"figure":"Battle rechts"},
+                        {"id":"c3","x":3,"y":-1.5,"figure":"Battle rechts"},
+                        {"id":"c7","x":3,"y":1.5,"figure":"Battle rechts"},
+                        {"id":"c4","x":4.5,"y":0,"figure":"Battle rechts"}
+                    ],
+                    "dauer":2000
                 },
                 {
                     "name":"Start SF",
                     "positionen":[
-                        {"id":"c1","x":-3.75,"y":0},
-                        {"id":"c6","x":-2.25,"y":-1.5},
-                        {"id":"c8","x":-0.75,"y":0},
-                        {"id":"c5","x":-2.25,"y":1.5},
-                        {"id":"c2","x":0.75,"y":0},
-                        {"id":"c3","x":2.25,"y":-1.5},
-                        {"id":"c7","x":2.25,"y":1.5},
-                        {"id":"c4","x":3.75,"y":0}
+                        {"id":"c1","x":-4.5,"y":0},
+                        {"id":"c6","x":-3,"y":-1.5},
+                        {"id":"c8","x":-1.5,"y":0},
+                        {"id":"c5","x":-3,"y":1.5},
+
+                        {"id":"c2","x":1.5,"y":0},
+                        {"id":"c3","x":3,"y":-1.5},
+                        {"id":"c7","x":3,"y":1.5},
+                        {"id":"c4","x":4.5,"y":0}
                     ],
                     "dauer":0
                 },
                 {
-                    "name":"Durchschachteln Zudrehen",
+                    "name":"Zudrehn - Durchschachteln",
                     "positionen":[
                         {"id":"c1","x":-3.5,"y":0.35},
                         {"id":"c6","x":-2,"y":-1.15},
                         {"id":"c8","x":-0.5,"y":0.35},
                         {"id":"c5","x":-2,"y":1.85},
+
                         {"id":"c2","x":0.5,"y":-0.35},
                         {"id":"c3","x":2,"y":-1.85},
                         {"id":"c7","x":2,"y":1.15},
@@ -761,20 +818,20 @@
                     "dauer":1000
                 },
                 {
-                    "name":"Durchschachteln 3er",
+                    "name":"3er - Durchschachteln",
                     "positionen":[
-                        {"id":"c1","x":-0.5,"y":0.35},
-                        {"id":"c6","x":1,"y":-1.15},
-                        {"id":"c8","x":2.5,"y":0.35},
-                        {"id":"c5","x":1,"y":1.85},
-                        {"id":"c2","x":-2.5,"y":-0.35},
-                        {"id":"c3","x":-1,"y":-1.85},
-                        {"id":"c7","x":-1,"y":1.15},
-                        {"id":"c4","x":0.5,"y":-0.35}
+                        {"id":"c1","x":-2,"y":0.35},
+                        {"id":"c6","x":-0.5,"y":-1.15},
+                        {"id":"c8","x":1,"y":0.35},
+                        {"id":"c5","x":-0.5,"y":1.85},
+                        
+                        {"id":"c2","x":-1,"y":-0.35},
+                        {"id":"c3","x":0.5,"y":-1.85},
+                        {"id":"c7","x":0.5,"y":1.15},
+                        {"id":"c4","x":2,"y":-0.35}
                     ],
                     "dauer":3000
-                },
-                {
+                },                {
                     "name":"Durchschachteln gek. Feder",
                     "positionen":[
                         {"id":"c1","x":1.5,"y":4.5,"figure":"3er Schritt"},
@@ -786,7 +843,7 @@
                         {"id":"c7","x":-3,"y":-3,"figure":"3er Schritt"},
                         {"id":"c4","x":-1.5,"y":-4.5,"figure":"3er Schritt"}
                     ],
-                    "dauer":2000
+                    "dauer":5000
                 },
                 {
                     "name":"hoch/runter",
@@ -880,7 +937,7 @@
                         {"id":"c4","x":-4,"y":3.25},
                         {"id":"c7","x":-4,"y":4.75}
                     ],
-                    "dauer":1000
+                    "dauer":2000
                 },
                 {
                     "name":"Schildkröte",
@@ -894,7 +951,7 @@
                         {"id":"c4","x":-2,"y":3.25},
                         {"id":"c7","x":-2,"y":4.75}
                     ],
-                    "dauer":1000
+                    "dauer":2000
                 },
                 {
                     "name":"Schildkröte",
@@ -908,7 +965,7 @@
                         {"id":"c4","x":0,"y":4.25},
                         {"id":"c7","x":0,"y":5.75}
                     ],
-                    "dauer":1000
+                    "dauer":2000
                 }
 	    ]
 	},
@@ -936,6 +993,7 @@
                         {"id":"c8","x":-4,"y":-4},
                         {"id":"c4","x":-3,"y":-2},
                         {"id":"c7","x":-2,"y":0},
+
                         {"id":"c1","x":-6,"y":-5},
                         {"id":"c5","x":-5,"y":-3},
                         {"id":"c3","x":-4,"y":-1},

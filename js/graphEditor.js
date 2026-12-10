@@ -93,6 +93,8 @@ class GraphEditor {
         if (!this.enabled) {
             return;
         }
+        this.ctx.globalAlpha = 0.3;
+
         this.graph.draw(this.ctx);
         if (this.hovered) {
             this.hovered.draw(this.ctx, { fill: true });
@@ -102,5 +104,7 @@ class GraphEditor {
             new Segment(this.selected, intent).draw(this.ctx, { dash: [.3, .3] });
             this.selected.draw(this.ctx, { outline: true });
         }
+
+        this.globalAlpha = 1.0;
     }
 }

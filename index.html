@@ -58,12 +58,23 @@
             async function loadPairs() {
                 const response = await fetch("Input/Paare.txt");
                 const paareText = await response.text();
-                return paareText;
+                setPaare(paareText);
+            }
+
+            function setPaare(paareText) {
+                const lines = paareText.split("\n");
+                const header = lines.splice(0, 1);
+                for (const line of lines) {
+                    const [id, leader, follower, name, color] = line.split(";");
+                    paare.set("c" + id, new Couple(name, new Dancer(leader), new Dancer(follower), color));
+                }
             }
             
             ballroomCanvas.width = 800;
             ballroomCanvas.height = 600;
             const ctx = ballroomCanvas.getContext("2d");
+            const audio = new Audio();
+
 
             const p1 = new Point(2, 2);
             const p2 = new Point(5, 2);
@@ -75,23 +86,12 @@
 
             const graph = new Graph([p1, p2, p3, p4], [s1, s2, s3]);
             const viewport = new Viewport(ballroomCanvas);
-            const graphEditor = new GraphEditor(viewport, graph);
-            const player = new Player();
-            const editors = {
-                "graph": {
-                    editor: graphEditor,
-                    button: graphBtn
-                },
-                "player": {
-                    editor: player,
-                    button: playBtn
-                }
-            };
 
             const parkett = new Parkett();
             
             //const couples = [c1, c2, c3, c4, c5, c6, c7, c8];
             const paare = new Map();
+            /*
             paare.set("c1", new Couple("c1", new Dancer("Tim/Chris"), new Dancer("Janice/Merle"), "white"));
             paare.set("c2", new Couple("c2", new Dancer("Martin"), new Dancer("Anja L"), "orange"));
             paare.set("c3", new Couple("c3", new Dancer("KDL"), new Dancer("Anja U"), "blue"));
@@ -100,7 +100,9 @@
             paare.set("c6", new Couple("c6", new Dancer("Rainer H/Hans-Peter"), new Dancer("Dagmar/Claudia"), "blueviolet"));
             paare.set("c7", new Couple("c7", new Dancer("Rainer G"), new Dancer("Sylvia"), "black"));
             paare.set("c8", new Couple("c8", new Dancer("Andreas"), new Dancer("Doris/Lara"), "green"));
-            
+            */
+            loadPairs();
+
             /*
             c4.position = new Point(0, 2);
             c5.position = new Point(-2, 0);
@@ -122,8 +124,22 @@
                 const lw1 = new Dance("Walzer", [b1, b2, b3]);
                 choreo = new Choreographie("Breakaway", [lw1]);
             }
-            player.choreo = choreo;
             playTimeInput.max = choreo.dauer();
+
+            const graphEditor = new GraphEditor(viewport, graph);
+
+            const player = new Player(choreo, audio)
+
+            const editors = {
+                "graph": {
+                    editor: graphEditor,
+                    button: graphBtn
+                },
+                "player": {
+                    editor: player,
+                    button: playBtn
+                }
+            };
             
             /* CLEAR */
             function clearCanvas() {
@@ -150,8 +166,9 @@
             function animate(time = 0.0) {
                 //console.log(time);
                 clearCanvas();
-                player.update(time);
+                player.update(time / 1000);
                 draw();
+                player.display()
 
                 graphEditor.display();
                 ctx.restore();
@@ -214,21 +231,12 @@
                 };
             }
 
-            function skipTo(timeStamp) {
-                /*
-                stop();
-                play();
+            function skipTo(value) {
                 clearCanvas();
-                update(0);
-                update(Number.parseFloat(timeStamp));
-                stop();
+                player.fastSeek(Number.parseFloat(value) / 1000);
                 draw();
                 ctx.restore();
-                */
-                clearCanvas();
-                player.skipTo(timeStamp);
-                draw();
-                ctx.restore();
+                player.display();
             }
 
             function disableButtons() {
@@ -253,6 +261,9 @@
                     case "graph":
                         graphBtn.style.backgroundColor = "white";
                         graphBtn.style.filter = "";
+                        let [dance, dtime, danceEnds]= choreo.getDanceAt(Number.parseFloat(playTimeInput.value));
+                        let [bild, time, ends] = dance.getBildAt(dtime, danceEnds);
+                        mergePositions(ends, bild.ends());
                         graphEditor.enable();
                         break;
                     case "player":
@@ -260,6 +271,18 @@
                         playBtn.style.filter = "";
                         player.enable();
                         break;
+                }
+            }
+
+            function mergePositions(prevEnds, bildEnds) {
+                graphEditor.graph.clear();
+                for (const bildPos of bildEnds) {
+                    const prevPos = pervEnds.find(p => p.id == prevPos.id);
+                    if (pervPos) {
+                        graphEditor.graph.addPoint(prevPos.end);
+                        graphEditor.graph.addPoint(bildPos.end);
+                        graphEditor.graph.addSegment(new Segment(prevPos.end, bildPos.end));
+                    }
                 }
             }
         </script>
