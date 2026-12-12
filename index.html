@@ -277,8 +277,8 @@
             function mergePositions(prevEnds, bildEnds) {
                 graphEditor.graph.clear();
                 for (const bildPos of bildEnds) {
-                    const prevPos = pervEnds.find(p => p.id == prevPos.id);
-                    if (pervPos) {
+                    const prevPos = prevEnds.find(p => p.id == bildPos.id);
+                    if (prevPos) {
                         graphEditor.graph.addPoint(prevPos.end);
                         graphEditor.graph.addPoint(bildPos.end);
                         graphEditor.graph.addSegment(new Segment(prevPos.end, bildPos.end));

@@ -51,6 +51,7 @@ class Player {
             this.audio.currentTime = this.pausedAt;
             this.pausedAt = null;
         }
+
         this.running = true;
     }
 
@@ -79,6 +80,6 @@ class Player {
             playTimeInput.value = this.currentTime * 1000;
             let seconds = Math.floor(this.currentTime);
             playTimeValue.innerText = (seconds - (seconds %= 60)) / 60 + (9 < seconds ? ":" : ":0") + seconds;
-        }
+        }   
     }
 }
