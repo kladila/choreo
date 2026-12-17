@@ -30,6 +30,15 @@ class Couple {
     }
 
     draw(ctx) {
+
+        if(!this.position) {
+            // Draw couples as leader/follower double
+            //ctx.translate(-20, 0);
+            this.leader.draw(ctx, this.color);
+            //ctx.translate(40, 0);
+            this.follower.draw(ctx, this.color);
+            return;
+        }
         ctx.save();
 
         
@@ -51,7 +60,6 @@ class Couple {
         ctx.arc(0, 0, 20, Math.PI, 2 * Math.PI);
         ctx.fillStyle = "lightblue";
         ctx.fill();*/
-
 
         ctx.beginPath();
         ctx.arc(0, 0, 15, 0, 2 * Math.PI);

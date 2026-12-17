@@ -16,11 +16,35 @@ class Instruction {
     update(time, ends) {
         let posCount = 0;
         for(let pos of this.positionen) {
-           const paarId = pos.id ? pos.id : posCount++;
+           const id = pos.id ? pos.id : posCount++;
             if(ends) {
-                let endPos = ends.find((pos) => (pos.id == paarId));
+                // Bewegung für das Paar interpolieren, wenn es in den Endpositionen vorhanden ist
+                let endPos = ends.find((pos) => (pos.id == id));
                 if (endPos) {
-                    paare.get(paarId).position = interpolate(endPos.end, pos.end, time / this.dauer);
+                    paare.get(id).position = interpolate(endPos.end, pos.end, time / this.dauer);
+                } else {
+                    if (id.startsWith("p")) {
+                        // Wenn das Paar nicht in den Endpositionen vorhanden ist, bleibt es an seiner aktuellen Position
+                        //paare.get(id).position = pos.end;
+                        // ggf. Vereinigung 
+                        let herrId = "h" + id.substring(1);
+                        let dameId = "d" + id.substring(1);
+                        let herrPos = ends.find((pos) => (pos.id == herrId));
+                        let damePos = ends.find((pos) => (pos.id == dameId));
+                        paare.get(herrId).position = herrPos ? interpolate(herrPos.end, pos.end, time / this.dauer) : null;
+                        paare.get(dameId).position = damePos ? interpolate(damePos.end, pos.end, time / this.dauer) : null;
+                        if (herrPos || damePos) {
+                            paare.get(id).position = null;
+                        }
+                    } else {
+                        // Damen oder Herren Anweisung 
+                        let paarId = "p" + id[1];
+                        let endPos = ends.find((pos) => (pos.id == paarId));
+
+                        // Wenn das Paar nicht in den Endpositionen vorhanden ist, bleibt es an seiner aktuellen Position
+                        paare.get(paarId).position = null;
+                        paare.get(id).position = interpolate(endPos.end, pos.end, time / this.dauer);
+                    }
                 }
             }
         }
