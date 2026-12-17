@@ -5,7 +5,7 @@ class Dance {
     }
 
     static load(info) {
-        return new Dance(info.name, info.bilder ? info.bilder.map((s) => Instruction.load(s)) : []);
+        return new Dance(info.name, info.bilder ? info.bilder.map((s) => Bild.load(s)) : []);
     }
 
     dauer() {
