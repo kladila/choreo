@@ -1,12 +1,12 @@
 class Bild {
-    constructor(name, positionen, dauer = 1.0) {
+    constructor(name, positionen = [], dauer = 1.0) {
         this.name = name;
         this.positionen = positionen;
         this.dauer = dauer;
     }
 
     static load(info) {
-        return new Bild(info.name, info.positionen.map((p) => Position.load(p)), info.dauer);
+        return new Bild(info.name, info.positionen?.map((p) => Position.load(p)), info.dauer);
     }
 
     ends() {

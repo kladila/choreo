@@ -53,7 +53,7 @@ class Couple {
 
         // Draw couples as semi-circles
         ctx.beginPath();
-        ctx.arc(0, 0, 20, 0, 2*Math.PI);
+        ctx.arc(0, 0, 20, 0, 2 * Math.PI);
         ctx.fillStyle = "lightblue"; //"black";
         ctx.fill();
         /*ctx.beginPath();
