@@ -24,6 +24,7 @@
         <script src="js/label.js"></script>
         <script src="js/graphEditor.js"></script>
         <script src="js/player.js"></script>
+        <script src="js/tree.js"></script>
     </head>
     <body>
         <h1 id="title">TiK Standard Formation <label id="choreoLabel"></label></h1>
@@ -38,6 +39,7 @@
             <br/>
             <br/>
             <!-- Control Buttons -->
+            <button id="disposeBtn" onclick="dispose()">🗑️</button>
             <button id="saveBtn" onclick="save()">💾</button>
             <label for="fileInput" class="file-input-label">
                 📂
@@ -55,6 +57,8 @@
             <button id="stopBtn" onclick="stop()">⏹️</button>
         </div>
         <script>
+            const paare = new Map();
+
             async function loadPairs() {
                 const response = await fetch("Input/Paare.txt");
                 const paareText = await response.text();
@@ -65,51 +69,38 @@
                 const lines = paareText.split("\n");
                 const header = lines.splice(0, 1);
                 for (const line of lines) {
-                    const [id, leader, follower, name, color] = line.split(";");
-                    paare.set("c" + id, new Couple(name, new Dancer(leader), new Dancer(follower), color));
+                    const [id, c] = Couple.parseFromText(line);
+                    // Prefix "p" to the id to ensure unique keys for couples in the map
+                    if (id) {
+                        paare.set("p" + id, c);
+                        paare.set("h" + id, c.leader);
+                        paare.set("d" + id, c.follower);
+                    }
                 }
             }
-            
-            ballroomCanvas.width = 800;
+
+            async function loadChoreography() {
+                const response = await fetch("Input/Breakaway.choreo");
+                const choreoData = await response.json();
+                try {
+                     return Choreographie.load(choreoData);
+                } catch (error) {
+                    console.error("Error parsing choreography JSON:", error);
+                    return null;
+                }
+            }
+
+            const ballroomCanvas = document.getElementById("ballroomCanvas");            
+            ballroomCanvas.width = 1000;
             ballroomCanvas.height = 600;
             const ctx = ballroomCanvas.getContext("2d");
             const audio = new Audio();
 
-
-            const p1 = new Point(2, 2);
-            const p2 = new Point(5, 2);
-            const p3 = new Point(4, 4);
-            const p4 = new Point(1, 3);
-            const s1 = new Segment(p1, p2);
-            const s2 = new Segment(p1, p3);
-            const s3 = new Segment(p1, p4);
-
-            const graph = new Graph([p1, p2, p3, p4], [s1, s2, s3]);
+            const graph = new Graph();
             const viewport = new Viewport(ballroomCanvas);
 
             const parkett = new Parkett();
-            
-            //const couples = [c1, c2, c3, c4, c5, c6, c7, c8];
-            const paare = new Map();
-            /*
-            paare.set("c1", new Couple("c1", new Dancer("Tim/Chris"), new Dancer("Janice/Merle"), "white"));
-            paare.set("c2", new Couple("c2", new Dancer("Martin"), new Dancer("Anja L"), "orange"));
-            paare.set("c3", new Couple("c3", new Dancer("KDL"), new Dancer("Anja U"), "blue"));
-            paare.set("c4", new Couple("c4", new Dancer("Ole"), new Dancer("Franzi"), "yellow"));
-            paare.set("c5", new Couple("c5", new Dancer("Susanna/Moritz"), new Dancer("Frauke/Sarah"), "#f3c"));
-            paare.set("c6", new Couple("c6", new Dancer("Rainer H/Hans-Peter"), new Dancer("Dagmar/Claudia"), "blueviolet"));
-            paare.set("c7", new Couple("c7", new Dancer("Rainer G"), new Dancer("Sylvia"), "black"));
-            paare.set("c8", new Couple("c8", new Dancer("Andreas"), new Dancer("Doris/Lara"), "green"));
-            */
             loadPairs();
-
-            /*
-            c4.position = new Point(0, 2);
-            c5.position = new Point(-2, 0);
-            c6.position = new Point(-1, -1);
-            c7.position = new Point(0, -2);
-            c8.position = new Point(1, -1);
-            */
 
             const choreoString = localStorage.getItem("choreo");
             const choreoInfo = choreoString ? JSON.parse(choreoString) : null;
@@ -117,18 +108,38 @@
             let choreo = null;
             if (choreoInfo) {
                 choreo = Choreographie.load(choreoInfo);
+                console.log("Choreography loaded directly from localStorage successfully.");
             } else {
                 const b1 = new Instruction("Start", [new Position("c1", 1, 1), new Position("c2", -1, 1), new Position("c3", 2, 0)], 0);
                 const b2 = new Instruction("Position 1", [new Position("c1", -1, 1), new Position("c2", 2, 0), new Position("c3", 1, 1)], 4000);
                 const b3 = new Instruction("Position 2", [new Position("c1", 2, 0), new Position("c2", 1, 1),new Position("c3", -1, 1)], 1000);
                 const lw1 = new Dance("Walzer", [b1, b2, b3]);
-                choreo = new Choreographie("Breakaway", [lw1]);
+                choreo = new Choreographie("Demo", [lw1]);
+
+                loadChoreography().then((loadedChoreo) => {
+                    if (loadedChoreo) {
+                        choreo = loadedChoreo;
+                        playTimeInput.max = choreo.dauer();
+                        player.setChoreography(choreo);
+                        tree.setChoreography(choreo);
+
+                        disposeBtn.style.backgroundColor = "gray";
+                        disposeBtn.style.filter = "grayscale(100%)";
+                        disposeBtn.style.cursor = "not-allowed";
+                        disposeBtn.disabled = true;
+
+                        console.log("Choreography loaded directly from project successfully.");
+                    }
+                }).catch((error) => {
+                    console.error("Error loading choreography:", error);
+                });
             }
             playTimeInput.max = choreo.dauer();
 
             const graphEditor = new GraphEditor(viewport, graph);
 
             const player = new Player(choreo, audio)
+            const tree = new Tree(ctx, choreo);
 
             const editors = {
                 "graph": {
@@ -156,7 +167,8 @@
 
                 /* Zeichne jedes Paar */
                 for(const [id, couple] of paare) {
-                    couple.draw(ctx);
+                    if (id.startsWith("p"))
+                        couple.draw(ctx);
                 }
             }
 
@@ -168,10 +180,11 @@
                 clearCanvas();
                 player.update(time / 1000);
                 draw();
-                player.display()
+                player.display();
 
                 graphEditor.display();
                 ctx.restore();
+                tree.display();
                 requestAnimationFrame(animate);
             }
 
@@ -187,13 +200,21 @@
                 player.stop();
             }
 
+            function dispose() {
+                if (confirm("Möchten Sie die aktuelle Choreographie wirklich aus der Ansicht entfernen?")) {
+                    choreo = new Choreographie("Neue Choreographie", []);
+                    localStorage.removeItem("choreo");
+                    location.reload();
+                }
+            }
+
             function save() {
                 const element = document.createElement("a");
                 element.setAttribute(
                     "href",
                     "data:application/json;charset=utf-8," + 
-                        encodeURIComponent(JSON.stringify(choreo))
-                );
+                        encodeURIComponent(JSON.stringify(choreo, jsonReplacer, 4))
+              );
 
                 const fileName = "name.choreo";
                 element.setAttribute("download", fileName);
@@ -202,6 +223,15 @@
 
                 localStorage.setItem("choreo", JSON.stringify(choreo));
                 alert("Gespeichert.");
+            }
+
+            function jsonReplacer(key, value) {
+                if (key === "end") {
+                    return undefined; // Exclude the end property from serialization
+                } else if (typeof value?.constructor?.save === 'function') {
+                    return value.constructor.save(value); // Call the save method if it exists
+                }
+                return value;
             }
 
             function load(event) {

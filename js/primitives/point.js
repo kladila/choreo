@@ -4,6 +4,13 @@ class Point {
         this.y = y;
     }
 
+    static load(data) {
+        if (!data || typeof data.x !== "number" || typeof data.y !== "number") {
+            throw new Error("Invalid data for Point: " + JSON.stringify(data));
+        }
+        return new Point(data.x, data.y);
+    }
+
     equals(point) {
         return this.x == point.x && this.y == point.y;
     }

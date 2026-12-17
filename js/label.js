@@ -5,13 +5,13 @@ class Label {
         this.y = y;
     }
 
-    draw(ctx) {
+    draw(ctx, { align = "center", scale = {x: 1, y: 1} } = {}) {
         ctx.save();
         ctx.translate(this.x, this.y);
-        ctx.scale(1 / 50, 1 / 50);
+        ctx.scale(scale.x, scale.y);
 
         ctx.textBaseline = "middle";
-        ctx.textAlign = "center";
+        ctx.textAlign = align;
         ctx.fillStyle = "black";
         ctx.font = "20px Arial";
         ctx.fillText(this.text, 0, 0);

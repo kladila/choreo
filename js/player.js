@@ -14,7 +14,15 @@ class Player {
     disable() {
         this.running = false;
     }
-    
+
+    setChoreography(choreo) {
+        this.choreo = choreo;
+        this.startTime = null;
+        this.pausedAt = null;
+        this.currentTime = 0;   
+        this.running = false;
+    }
+
     /* UPDATE */
     update(time = 0.0) {
         if (!this.running) {
