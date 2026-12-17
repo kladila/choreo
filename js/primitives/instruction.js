@@ -25,16 +25,17 @@ class Instruction {
                 } else {
                     if (id.startsWith("p")) {
                         // Wenn das Paar nicht in den Endpositionen vorhanden ist, bleibt es an seiner aktuellen Position
-                        //paare.get(id).position = pos.end;
                         // ggf. Vereinigung 
-                        let herrId = "h" + id.substring(1);
-                        let dameId = "d" + id.substring(1);
+                        let herrId = "h" + id[1];
+                        let dameId = "d" + id[1];
                         let herrPos = ends.find((pos) => (pos.id == herrId));
                         let damePos = ends.find((pos) => (pos.id == dameId));
                         paare.get(herrId).position = herrPos ? interpolate(herrPos.end, pos.end, time / this.dauer) : null;
                         paare.get(dameId).position = damePos ? interpolate(damePos.end, pos.end, time / this.dauer) : null;
                         if (herrPos || damePos) {
                             paare.get(id).position = null;
+                        } else {
+                            paare.get(id).position = pos.end;
                         }
                     } else {
                         // Damen oder Herren Anweisung 
