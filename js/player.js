@@ -64,9 +64,17 @@ class Player {
     }
 
     pause() {
-        this.pausedAt = this.currentTime;
-        this.audio.pause();
-        this.running = false;
+        if (this.running) {
+            this.pausedAt = this.currentTime;
+            this.audio.pause();
+            this.running = false;
+        } else {
+            this.startTime -= this.pausedAt;
+            this.audio.currentTime = this.pausedAt;
+            this.audio.play();
+            this.pausedAt = null;
+            this.running = true;
+        }
     }
 
     stop() {
@@ -87,7 +95,8 @@ class Player {
         if (this.currentTime) {
             playTimeInput.value = this.currentTime * 1000;
             let seconds = Math.floor(this.currentTime);
-            playTimeValue.innerText = (seconds - (seconds %= 60)) / 60 + (9 < seconds ? ":" : ":0") + seconds;
+            let millis = Math.floor((this.currentTime % 1) * 1000);
+            playTimeValue.innerText = (seconds - (seconds %= 60)) / 60 + (9 < seconds ? ":" : ":0") + seconds + ( 99 < millis ? "," : 9 < millis ? ",0" : ",00") + millis;
         }   
     }
 }

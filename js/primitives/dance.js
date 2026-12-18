@@ -31,7 +31,7 @@ class Dance {
         while(pos < this.bilder.length) {
             bild = this.bilder[pos];
             if(time > bild.dauer) {
-                ends = bild.ends();
+                ends = bild.ends(); // TBD: Vielleicht die Endpositionen aktualisieren statt sie zu überschreiben
                 time -= bild.dauer;
                 pos++;
             } else {

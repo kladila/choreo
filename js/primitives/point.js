@@ -19,7 +19,11 @@ class Point {
         const rad = size / 2;
         ctx.beginPath();
         ctx.fillStyle = color;
-        ctx.arc(this.x, this.y, rad, 0, Math.PI * 2);
+        if (this.start) {
+            ctx.rect(this.x - rad, this.y - rad, size, size);
+        } else {
+            ctx.arc(this.x, this.y, rad, 0, Math.PI * 2);
+        }
         ctx.fill();
         if (outline) {
             ctx.beginPath();

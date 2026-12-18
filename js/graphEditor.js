@@ -98,6 +98,16 @@ class GraphEditor {
         this.graph.draw(this.ctx);
         if (this.hovered) {
             this.hovered.draw(this.ctx, { fill: true });
+            this.ctx.globalAlpha = 0.8;
+
+            // Draw a white rectangle behind the label for better visibility
+            this.ctx.beginPath();
+            this.ctx.fillStyle = "white";
+            this.ctx.rect(this.hovered.x + 0.3, this.hovered.y - 0.7, 2.5, 0.6);
+            this.ctx.fill();
+
+            new Label(`[${this.hovered.x.toFixed(2)}, ${this.hovered.y.toFixed(2)}]`, this.hovered.x + 0.4, this.hovered.y - 0.4).draw(this.ctx, { scale: {x: 0.02, y: 0.02}, align: "left" });
+            this.ctx.globalAlpha = 0.3;
         }
         if (this.selected) {
             const intent = this.hovered ? this.hovered : this.mouse;
@@ -105,6 +115,6 @@ class GraphEditor {
             this.selected.draw(this.ctx, { outline: true });
         }
 
-        this.globalAlpha = 1.0;
+        this.ctx.globalAlpha = 1.0;
     }
 }

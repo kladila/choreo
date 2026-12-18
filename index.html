@@ -33,7 +33,7 @@
         <div id="controls">
             <!-- Schiebe-Regler Player -->
             <input type="range" id="playTimeInput" min="0" max="100" oninput="skipTo(this.value)" onchange="skipTo(this.value)"/>
-            <label id="playTimeValue" class="output-label">0:00</label>
+            <label id="playTimeValue" class="output-label">0:00,000</label>
             <label id="danceNameLbl" class="output-label"><i>Tanz</i></label>
             <label id="bildNameLbl" class="output-label"><i>Bild</i></label>
             <br/>
@@ -299,6 +299,10 @@
                     case "player":
                         playBtn.style.backgroundColor = "white";
                         playBtn.style.filter = "";
+                        pauseBtn.style.backgroundColor = "white";
+                        pauseBtn.style.filter = "";
+                        stopBtn.style.backgroundColor = "white";
+                        stopBtn.style.filter = "";
                         player.enable();
                         break;
                 }
@@ -309,6 +313,8 @@
                 for (const bildPos of bildEnds) {
                     const prevPos = prevEnds.find(p => p.id == bildPos.id);
                     if (prevPos) {
+                        prevPos.end.start = true;
+                        bildPos.end.start = false;
                         graphEditor.graph.addPoint(prevPos.end);
                         graphEditor.graph.addPoint(bildPos.end);
                         graphEditor.graph.addSegment(new Segment(prevPos.end, bildPos.end));

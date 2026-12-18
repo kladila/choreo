@@ -1,10 +1,10 @@
 class Viewport {
-    constructor(canvas) {
+    constructor(canvas, seitenlaenge = 18) {
         this.canvas = canvas;
         this.ctx = canvas.getContext("2d");
 
-        this.zoom = Math.min(canvas.width, canvas.height) / 18;
-        this.offset = new Point(9, 9);
+        this.zoom = Math.min(canvas.width, canvas.height) / seitenlaenge; // 18m = 9m + 9m
+        this.offset = new Point(seitenlaenge / 2, seitenlaenge / 2); 
     }
 
     getMouse(evt) {
