@@ -50,10 +50,10 @@ class Player {
         if (this.running) {
             return;
         }
-        if(this.choreo.audio) {
+        if(this.audio.src != this.choreo.audio) {
             this.audio.src = this.choreo.audio;
-            this.audio.play();
         }
+        this.audio.play();
         if (this.pausedAt) {
             this.startTime -= this.pausedAt;
             this.audio.currentTime = this.pausedAt;
@@ -92,7 +92,7 @@ class Player {
             document.title = document.title.replace(/-.*/g, "- Grundgerüst");
             choreoLabel.innerText = " - " + this.choreo.name + " (PAUSE)";
         }
-        if (this.currentTime) {
+        if (this.currentTime != null) {
             playTimeInput.value = this.currentTime * 1000;
             let seconds = Math.floor(this.currentTime);
             let millis = Math.floor((this.currentTime % 1) * 1000);

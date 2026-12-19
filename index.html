@@ -184,6 +184,7 @@
 
                 graphEditor.display();
                 ctx.restore();
+                tree.update(Number.parseInt(playTimeInput.value));
                 tree.display();
                 requestAnimationFrame(animate);
             }

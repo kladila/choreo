@@ -22,7 +22,8 @@ class Dance {
             //console.log("Position " + (pos + 1) + ": " + bild.toString());
             bildNameLbl.innerHTML = bild.name;
             bild.update(time, ends);
-        }   
+        }
+        return bild;
     }   
 
     getBildAt(time, ends) {

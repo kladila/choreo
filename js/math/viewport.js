@@ -1,3 +1,4 @@
+// Viewport class for handling canvas rendering and mouse position mapping
 class Viewport {
     constructor(canvas, seitenlaenge = 18) {
         this.canvas = canvas;

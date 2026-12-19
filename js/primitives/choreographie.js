@@ -23,6 +23,22 @@ class Choreographie {
         return false;
     }
 
+    getBilder() {
+        return this.dances.reduce((a, d) => a.push(...d.bilder) && a, []);
+    }
+
+    findBildStartTime(bild) {
+        let bilder = this.getBilder();
+        bilder.length = bilder.indexOf(bild);
+        return bilder.reduce((s, b) => s + b.dauer, 0);
+    }
+
+    findBildAt(time) {
+        let bilder = this.getBilder();
+        time += 1;
+        return bilder.find((bild, idx) => 0 >= (time -= bild.dauer));
+    }
+
     getDanceAt(time) {
         let pos = 0;
         let dance = null;

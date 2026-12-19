@@ -1,47 +1,205 @@
 class Tree {
-    constructor(ctx, choreo = null) {
+    constructor(ctx, choreo = null, offset = null) {
+        this.canvas = ctx.canvas;
         this.ctx = ctx;
         this.root = this.#buildTree(choreo);
+        this.offset = offset || new Point(620, 50);
+
+        this.enable();
     }
 
     setChoreography(choreo) {
         this.root = this.#buildTree(choreo);
     }
 
+    enable() {
+        this.enabled = true;
+        this.#addEventListeners();
+    }
+
+    disable() {
+        this.enabled = false;
+        this.#removeEventListeners();
+        this.selected = null;
+        this.hovered = null;
+    }
+
+    #addEventListeners() {
+        this.boundMouseDown = this.#handleMouseDown.bind(this);
+        this.boundMoveMove = this.#handleMouseMove.bind(this);
+        this.boundMouseUp = () => this.dragging = false;
+        this.boundMouseWheel = this.#handleMouseWheel.bind(this);
+        this.boundContextMenu = (evt) => evt.preventDefault();
+        this.canvas.addEventListener("mousedown", this.boundMouseDown);
+        this.canvas.addEventListener("mousemove", this.boundMoveMove);
+        this.canvas.addEventListener("mouseup", this.boundMouseUp);
+        this.canvas.addEventListener("mousewheel", this.boundMouseWheel);
+        this.canvas.addEventListener("contextmenu", this.boundContextMenu);
+    }
+
+    #removeEventListeners() {
+        this.canvas.removeEventListener("mousedown", this.boundMouseDown);
+        this.canvas.removeEventListener("mousemove", this.boundMouseMove);
+        this.canvas.removeEventListener("mouseup", this.boundMouseUp);
+        this.canvas.removeEventListener("mousewheel", this.boundMouseWheel);
+        this.canvas.removeEventListener("contextmenu", this.boundContextMenu);
+    }
+
+    #handleMouseDown(evt) {
+        if (evt.button == 2) { // right click
+            if (this.selected) {
+                this.selected = null;
+            } 
+            else if (this.hovered) {
+                //this.#removePoint(this.hovered);
+                this.#skipTo(this.hovered.data);
+            } 
+        }
+        else if(evt.button == 0) { // left click
+            if (this.hovered) {
+                //this.#selectPoint(this.hovered);
+                this.dragging = true;
+            //    return;
+            }
+            //this.graph.addPoint(this.mouse);
+            this.#selectNode(this.hovered);
+            //this.hovered = this.mouse;
+        }
+    }
+
+    #handleMouseMove(evt) {
+        this.mouse = this.getMouse(evt);
+        if (this.hovered && this.hovered !== this.selected)
+            this.hovered.selected = false;
+        this.hovered = this.root.findNodeByPoint(new Point(this.mouse.x, this.mouse.y));
+        if (this.hovered)
+            this.hovered.selected = true;
+    }
+
+    #handleMouseWheel(evt) {
+        if (this.getMouse(evt).x < -20) {
+            return;
+        }
+        this.offset.y -= evt.deltaY;
+        this.offset.y = Math.min(50, this.offset.y);
+    }
+
+    #selectNode(node) {
+        if (this.selected) {
+            this.selected.selected = false;
+        }
+        this.selected = node;
+        if (this.selected) {
+            this.selected.selected = true;
+            this.selected.expand(!this.selected.expanded);
+        }
+    }
+
+    #skipTo(element) {
+        if (element instanceof Choreographie) {
+            element = element.dances[0];
+        }
+        if (element instanceof Dance) {
+            element = element.bilder[0];
+        }
+        console.info(element);
+
+        let startTime = choreo.findBildStartTime(element);
+        console.info(startTime);
+        skipTo(startTime + 1);
+    }
+
     #buildTree(choreo) {
         let choreoNode = new TreeNode(choreo);
         for (let dance of choreo.dances) {
             let danceNode = new TreeNode(dance, choreoNode);
-            choreoNode.children.push(danceNode);
+            choreoNode.addChild(danceNode);
             for (let step of dance.bilder) {
                 let stepNode = new TreeNode(step, danceNode);
-                danceNode.children.push(stepNode);
+                danceNode.addChild(stepNode);
             }
+            danceNode.expand(true); // Collapse dance nodes by default
         }
-        choreoNode.expanded = true; // Expand the root node by default
-        choreoNode.selected = true; // Select the root node by default
+        this.hovered = choreoNode; // Hover the root node by default
+        this.#selectNode(choreoNode); // Select the root node by default
+        choreoNode.expand(true); // Expand the root node by default
         return choreoNode;
     }
+
+    getMouse(evt) {
+        return new Point(evt.offsetX - this.offset.x, evt.offsetY - this.offset.y);
+    }
+
+    update(time) {
+        let bild = choreo.findBildAt(time);
+
+        let found = this.root.findNodeByData(bild);
+        this.#selectNode(found);
+    }    
 
     display() {
         if (!this.root) return;
 
         this.ctx.save();
-        this.ctx.translate(620, 50); // Starting position for the root node
+        this.ctx.translate(this.offset.x, this.offset.y); // Starting position for the root node
         this.root.draw(ctx);
         this.ctx.restore();
     }
 }
 
 class TreeNode {
-    constructor(data, parent = null) {
+    constructor(data, parent = null, indent = 30, linefeed = 25) {
         this.data = data;
         this.children = [];
 
-        this.icon = new Label(">", 0, 0);
+        this.indent = indent;
+        this.linefeed = linefeed;
+
+        this.icon = new Label("-", 0, 0);
         this.label = new Label(data?.name || data?.title || "Node", 10, 0);
         this.expanded = false;
         this.selected = false;
+    }
+
+    addChild(node) {
+        this.children.push(node);
+        this.icon.text = ">";
+    }
+
+    expand(state) {
+        this.expanded = state;
+        this.icon.text = this.children.length ? (this.expanded ? "<" : ">") : "-";
+    }
+
+    findNodeByData(data) {
+        if (this.data === data) {
+            return this;
+        }
+        for (let child of this.children) {
+            let found = child.findNodeByData(data);
+            if (found) return found;
+        }
+        return null;
+    }
+
+    findNodeByPoint(point) {
+        // Check if the point is within this node's bounding box
+        if (point.x >= -10 && point.x <= 190 && point.y >= -10 && point.y <= 10) {
+            return this;
+        }
+
+        if (this.expanded) {
+            point.x -= this.indent;
+            // Check children nodes
+            for (let child of this.children) {
+                point.y -= this.linefeed;
+                let found = child.findNodeByPoint(point);
+                if (found) return found;
+            }
+            point.x += this.indent;
+        }
+
+        return null;
     }
 
     draw(ctx) {
@@ -50,7 +208,7 @@ class TreeNode {
         ctx.beginPath();
         ctx.fillStyle = this.selected ? "#cceeff" : "#ffffff";
         ctx.strokeStyle = "#000000";
-        ctx.rect(-5, -10, 200, 20);
+        ctx.rect(-10, -10, 200, 20);
         ctx.fill();
         //ctx.stroke();
 
@@ -59,12 +217,12 @@ class TreeNode {
         this.label.draw(ctx, { align: "left" });
 
         if (this.expanded) {
-            ctx.translate(30, 0);
+            ctx.translate(this.indent, 0);
             for (let child of this.children) {
-                ctx.translate(0, 25); // Move down for the next child
+                ctx.translate(0, this.linefeed); // Move down for the next child
                 child.draw(ctx);
             }
-            ctx.translate(-30, 0); // Move back to the original position after drawing children
+            ctx.translate(-this.indent, 0); // Move back to the original position after drawing children
         }
     }
 }
