@@ -47,10 +47,11 @@ class Tree {
 
     #handleMouseDown(evt) {
         if (evt.button == 2) { // right click
-            if (this.selected) {
-                this.selected = null;
-            } 
-            else if (this.hovered) {
+            //if (this.selected) {
+            //    this.selected = null;
+            //} 
+            //else 
+            if (this.hovered) {
                 //this.#removePoint(this.hovered);
                 this.#skipTo(this.hovered.data);
             } 
@@ -59,6 +60,8 @@ class Tree {
             if (this.hovered) {
                 //this.#selectPoint(this.hovered);
                 this.dragging = true;
+                if (this.hovered.children.length == 0)
+                    this.#skipTo(this.hovered.data);
             //    return;
             }
             //this.graph.addPoint(this.mouse);

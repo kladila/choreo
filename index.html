@@ -184,7 +184,7 @@
 
                 graphEditor.display();
                 ctx.restore();
-                tree.update(Number.parseInt(playTimeInput.value));
+                tree.update(player.currentTime * 1000);
                 tree.display();
                 requestAnimationFrame(animate);
             }
@@ -223,7 +223,7 @@
                 element.click();
 
                 localStorage.setItem("choreo", JSON.stringify(choreo));
-                alert("Gespeichert.");
+                alert("Persönliche Kopie gespeichert");
             }
 
             function jsonReplacer(key, value) {
