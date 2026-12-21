@@ -2,6 +2,14 @@ class Player {
     constructor(choreo, audio) {
         this.choreo = choreo;
         this.audio = audio;
+
+        this.#setup();
+    }
+
+    #setup() {
+        if(this.choreo.audio) {
+            this.audio.src = this.choreo.audio;
+        }
         this.running = false;
         this.startTime = null;
         this.pausedAt = null;
@@ -17,6 +25,10 @@ class Player {
 
     setChoreography(choreo) {
         this.choreo = choreo;
+        if (choreo && choreo.audio) {
+            this.audio.src = choreo.audio;
+            this.audio.load();
+        }
         this.startTime = null;
         this.pausedAt = null;
         this.currentTime = 0;   
@@ -31,11 +43,17 @@ class Player {
         }
         this.currentTime = time - this.startTime;
 
+        if (this.choreo.audioDelay != null) {
+            if (this.audio.paused && this.currentTime * 1000 >= this.choreo.audioDelay) {
+                this.audio.currentTime = this.currentTime - this.choreo.audioDelay / 1000;
+                this.audio.play();
+            }
+        }
         let result = choreo.update(this.currentTime * 1000);
 
         if(!result) {
             this.stop();
-            alert("Ende. FERTIG!");
+            alert("Die Choreographie ist nun leider schon am Ende. Tschüß!");
         }
     }
 
@@ -50,10 +68,9 @@ class Player {
         if (this.running) {
             return;
         }
-        if(this.audio.src != this.choreo.audio) {
-            this.audio.src = this.choreo.audio;
-        }
-        this.audio.play();
+        if (this.audio.src && !this.choreo.audioDelay) {
+            this.audio.play();
+        }   
         if (this.pausedAt) {
             this.startTime -= this.pausedAt;
             this.audio.currentTime = this.pausedAt;
@@ -70,8 +87,10 @@ class Player {
             this.running = false;
         } else {
             this.startTime -= this.pausedAt;
-            this.audio.currentTime = this.pausedAt;
-            this.audio.play();
+            if (this.audio.src) {
+                this.audio.currentTime = this.pausedAt;
+                this.audio.play();
+            }
             this.pausedAt = null;
             this.running = true;
         }
@@ -80,6 +99,7 @@ class Player {
     stop() {
         this.pausedAt = null;
         this.audio.pause();
+        this.audio.currentTime = 0;
         this.running = false;
     }
 

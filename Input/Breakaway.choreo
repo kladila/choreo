@@ -1,6 +1,7 @@
 {
     "name":"Breakaway",
     "audio":"Input/Musik Breakaway_Kiel_2BL.mp3",
+    "audioDelay":5000,
     "dances":[
         {
             "__comment__":"Platzhalter",

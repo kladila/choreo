@@ -6,7 +6,11 @@ class Choreographie {
     }
 
     static load(info) {
-        return new Choreographie(info.name, info.dances.map((d) => Dance.load(d)), info.audio);
+        const choreo = new Choreographie(info.name, info.dances.map((d) => Dance.load(d)), info.audio);
+        if (info.audioDelay) {
+            choreo.audioDelay = info.audioDelay;
+        }
+        return choreo;
     }
 
     dauer() {

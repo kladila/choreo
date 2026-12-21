@@ -92,8 +92,8 @@
             }
 
             const ballroomCanvas = document.getElementById("ballroomCanvas");            
-            ballroomCanvas.width = 1000;
-            ballroomCanvas.height = 600;
+            ballroomCanvas.width = window.innerHeight + 150;
+            ballroomCanvas.height = window.innerHeight - 250;
             const ctx = ballroomCanvas.getContext("2d");
             const audio = new Audio();
 

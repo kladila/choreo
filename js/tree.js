@@ -3,7 +3,7 @@ class Tree {
         this.canvas = ctx.canvas;
         this.ctx = ctx;
         this.root = this.#buildTree(choreo);
-        this.offset = offset || new Point(620, 50);
+        this.offset = offset || new Point(this.canvas.height + 20, 30);
 
         this.enable();
     }
