@@ -83,7 +83,8 @@
                 const response = await fetch("Input/Breakaway.choreo");
                 const choreoData = await response.json();
                 try {
-                     return Choreographie.load(choreoData);
+                    let loaded = Choreographie.load(choreoData);
+                    return loaded;
                 } catch (error) {
                     console.error("Error parsing choreography JSON:", error);
                     return null;
@@ -108,6 +109,7 @@
             let choreo = null;
             if (choreoInfo) {
                 choreo = Choreographie.load(choreoInfo);
+                choreo.name += " (geladen)";
                 console.log("Choreography loaded directly from localStorage successfully.");
             } else {
                 const b1 = new Bild("Start", [new Position("c1", 1, 1), new Position("c2", -1, 1), new Position("c3", 2, 0)], 0);
@@ -217,7 +219,7 @@
                         encodeURIComponent(JSON.stringify(choreo, jsonReplacer, 4))
               );
 
-                const fileName = "name.choreo";
+                const fileName = choreo.name.replace(/ ?\(.*/, "") + ".choreo";
                 element.setAttribute("download", fileName);
 
                 element.click();
