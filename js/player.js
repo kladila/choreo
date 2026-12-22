@@ -79,6 +79,7 @@ class Player {
         if (this.pausedAt) {
             this.startTime -= this.pausedAt;
             this.audio.currentTime = this.pausedAt;
+            if (this.choreo.audioDelay) this.audio.currentTime -= this.choreo.audioDelay / 1000;
             this.pausedAt = null;
         }
 
@@ -92,10 +93,6 @@ class Player {
             this.running = false;
         } else {
             this.startTime -= this.pausedAt;
-            if (this.audio.src) {
-                this.audio.currentTime = this.pausedAt;
-                this.audio.play();
-            }
             this.pausedAt = null;
             this.running = true;
         }
