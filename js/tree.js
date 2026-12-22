@@ -132,7 +132,7 @@ class Tree {
         if (!this.touch) {
             return;
         }
-        let touch = new Point(evt.changedTouches[0].clientX, evt.changedTouches[0].clientY);
+        let touch = getTouch(evt);
         this.#scrollTree(substract(this.touch, touch).y);
         this.touch = touch;
 
