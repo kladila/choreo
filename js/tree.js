@@ -38,9 +38,9 @@ class Tree {
         this.canvas.addEventListener("mousemove", this.boundMoveMove);
         this.canvas.addEventListener("mouseup", this.boundMouseUp);
         this.canvas.addEventListener("mousewheel", this.boundMouseWheel);
-        this.canvas.addEventListener("touchstart", this.boundTouchStart);
-        this.canvas.addEventListener("touchmove", this.boundTouchMove);
-        this.canvas.addEventListener("touchend", this.boundTouchEnd);
+        this.canvas.addEventListener("touchstart", this.boundTouchStart, { passive : false });
+        this.canvas.addEventListener("touchmove", this.boundTouchMove, { passive : false });
+        this.canvas.addEventListener("touchend", this.boundTouchEnd, { passive : false });
         this.canvas.addEventListener("contextmenu", this.boundContextMenu);
     }
 
@@ -49,9 +49,9 @@ class Tree {
         this.canvas.removeEventListener("mousemove", this.boundMouseMove);
         this.canvas.removeEventListener("mouseup", this.boundMouseUp);
         this.canvas.removeEventListener("mousewheel", this.boundMouseWheel);
-        this.canvas.removeEventListener("touchstart", this.boundTouchStart);
-        this.canvas.removeEventListener("touchmove", this.boundTouchMove);
-        this.canvas.removeEventListener("touchend", this.boundTouchEnd);
+        this.canvas.removeEventListener("touchstart", this.boundTouchStart, { passive : false });
+        this.canvas.removeEventListener("touchmove", this.boundTouchMove, { passive : false });
+        this.canvas.removeEventListener("touchend", this.boundTouchEnd, { passive : false });
         this.canvas.removeEventListener("contextmenu", this.boundContextMenu);
     }
 
@@ -206,8 +206,10 @@ class Tree {
         // Draw scroller buttons
         this.ctx.beginPath();
         this.ctx.fillStyle = buttonFillStyle;
-;
-        this.ctx.rect(0, 0, 40, 40);
+        this.ctx.shadowColor = "black";
+        this.ctx.shadowOffsetX = 1;
+        this.ctx.shadowOffsetY = 1;
+        this.ctx.roundRect(0, 0, 40, 40, 5);
         this.ctx.fill();
 
         this.ctx.beginPath();
@@ -225,7 +227,10 @@ class Tree {
         // Draw scroller buttons
         this.ctx.beginPath();
         this.ctx.fillStyle = buttonFillStyle;
-        this.ctx.rect(0, 0, 40, 40);
+        this.ctx.shadowColor = "black";
+        this.ctx.shadowOffsetX = 1;
+        this.ctx.shadowOffsetY = 1;
+        this.ctx.roundRect(0, 0, 40, 40, 5);
         this.ctx.fill();
 
         this.ctx.beginPath();

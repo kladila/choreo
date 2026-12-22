@@ -1,5 +1,10 @@
+html, body {
+    /* Disables pull-to-refresh but allows overscroll glow effects. */
+    overscroll-behavior-y: contain;
+}
+
 body {
-    background-color: black;
+    background-color: #999;
     text-align: center;
 }
 
@@ -33,7 +38,7 @@ input#playTimeInput {
 
 .output-label {
     display: inline-block;
-    background-color: black;
+    background-color: #666;
     color: white;
     border: 1px solid white;
     border-radius: 5px;
