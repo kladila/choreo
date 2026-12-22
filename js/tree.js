@@ -110,13 +110,18 @@ class Tree {
     }
 
     #handleTouchStart(evt) {
-        this.touch = new Point(evt.touches[0].clientX, evt.touches[0].clientY);
-        evt.preventDefault();
+        let touch = this.getTouch(evt);
+        if (touch.x < -20) {
+            return;
+        }
+        this.touch = touch;
+            
+        //evt.preventDefault();
     }
 
     #handleTouchEnd(evt) {
         this.touch = null;
-        evt.preventDefault();
+        //evt.preventDefault();
     }
 
     #handleTouchMove(evt) {
@@ -131,7 +136,7 @@ class Tree {
         this.#scrollTree(substract(this.touch, touch).y);
         this.touch = touch;
 
-        evt.preventDefault();
+        //evt.preventDefault();
     }
 
     #scrollTree(deltaY) {
@@ -183,6 +188,10 @@ class Tree {
 
     getMouse(evt) {
         return new Point(evt.offsetX - this.offset.x, evt.offsetY - this.offset.y);
+    }
+
+    getTouch(evt) {
+        return new Point(evt.touches[0].clientX - evt.target.offsetLeft - this.offset.x, evt.touches[0].clientY - evt.target.offsetTop - this.offset.y);
     }
 
     update(time) {

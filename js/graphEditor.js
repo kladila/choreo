@@ -59,9 +59,11 @@ class GraphEditor {
                 this.dragging = true;
                 return;
             }
-            this.graph.addPoint(this.mouse);
-            this.#selectPoint(this.mouse);
-            this.hovered = this.mouse;
+            if (this.mouse) {
+                this.graph.addPoint(this.mouse);
+                this.#selectPoint(this.mouse);
+                this.hovered = this.mouse;
+            }
         }
     }
 
@@ -111,8 +113,10 @@ class GraphEditor {
         }
         if (this.selected) {
             const intent = this.hovered ? this.hovered : this.mouse;
-            new Segment(this.selected, intent).draw(this.ctx, { dash: [.3, .3] });
-            this.selected.draw(this.ctx, { outline: true });
+            if (intent) {
+                new Segment(this.selected, intent).draw(this.ctx, { dash: [.3, .3] });
+                this.selected.draw(this.ctx, { outline: true });
+            }
         }
 
         this.ctx.globalAlpha = 1.0;

@@ -9,6 +9,10 @@ class Viewport {
     }
 
     getMouse(evt) {
+        let viewPortLimit = Math.min(this.canvas.width, this.canvas.height);
+        if (evt.offsetX > viewPortLimit || evt.offsetY > viewPortLimit) {
+            return null;
+        }
         return new Point(
             evt.offsetX / this.zoom - this.offset.x,
             evt.offsetY / this.zoom - this.offset.y

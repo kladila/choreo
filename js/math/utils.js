@@ -1,6 +1,9 @@
 function getNearestPoint(loc, points, threshold = Number.MAX_SAFE_INTEGER) {
     let minDist = threshold;
     let nearest = null;
+    if (loc == null) {
+        return null;
+    }
     for (const point of points) {
         const dist = distance(point, loc);
         if (dist < minDist) {
