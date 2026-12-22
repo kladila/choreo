@@ -126,9 +126,9 @@ class Tree {
 
     #handleTouchMove(evt) {
         // Ignore all wheel events left of the tree plane
-        //if (this.getMouse(evt).x < -20) {
-        //    return;
-        //}
+        if (this.getTouch(evt).x < -20) {
+            return;
+        }
         if (!this.touch) {
             return;
         }

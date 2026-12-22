@@ -36,7 +36,7 @@ class Player {
     }
 
     /* UPDATE */
-    update(time = 0.0) {
+    update(time = 0.0, skipPlay = false) {
         if (!this.running) {
             this.startTime = time;
             return;
@@ -46,9 +46,12 @@ class Player {
         if (this.choreo.audioDelay != null) {
             if (this.audio.paused && this.currentTime * 1000 >= this.choreo.audioDelay) {
                 this.audio.currentTime = this.currentTime - this.choreo.audioDelay / 1000;
-                this.audio.play();
+                if (!skipPlay) {
+                    this.audio.play();
+                }
             }
         }
+
         let result = choreo.update(this.currentTime * 1000);
 
         if(!result) {
@@ -59,7 +62,7 @@ class Player {
 
     fastSeek(time) {
         this.running = true;
-        this.update(this.startTime + time);
+        this.update(this.startTime + time, true);
         this.pause();
     }
 
@@ -68,9 +71,11 @@ class Player {
         if (this.running) {
             return;
         }
-        if (this.audio.src && !this.choreo.audioDelay) {
-            this.audio.play();
-        }   
+        if (this.audio.src) {
+            if (!this.choreo.audioDelay) {
+                this.audio.play();
+            }
+        }
         if (this.pausedAt) {
             this.startTime -= this.pausedAt;
             this.audio.currentTime = this.pausedAt;
@@ -83,7 +88,7 @@ class Player {
     pause() {
         if (this.running) {
             this.pausedAt = this.currentTime;
-            this.audio.pause();
+            if (!this.audio.paused) this.audio.pause();
             this.running = false;
         } else {
             this.startTime -= this.pausedAt;
