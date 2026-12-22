@@ -111,10 +111,12 @@ class Tree {
 
     #handleTouchStart(evt) {
         this.touch = new Point(evt.touches[0].clientX, evt.touches[0].clientY);
+        evt.preventDefault();
     }
 
     #handleTouchEnd(evt) {
         this.touch = null;
+        evt.preventDefault();
     }
 
     #handleTouchMove(evt) {
@@ -128,6 +130,8 @@ class Tree {
         let touch = new Point(evt.changedTouches[0].clientX, evt.changedTouches[0].clientY);
         this.#scrollTree(substract(this.touch, touch).y);
         this.touch = touch;
+
+        evt.preventDefault();
     }
 
     #scrollTree(deltaY) {
