@@ -5,6 +5,7 @@ class Tree {
         this.root = this.#buildTree(choreo);
         this.offset = offset || new Point(this.canvas.height + 20, 30);
 
+        this.scrollDeltaY = 75;
         this.enable();
     }
 
@@ -29,11 +30,17 @@ class Tree {
         this.boundMoveMove = this.#handleMouseMove.bind(this);
         this.boundMouseUp = () => this.dragging = false;
         this.boundMouseWheel = this.#handleMouseWheel.bind(this);
+        this.boundTouchStart = this.#handleTouchStart.bind(this);
+        this.boundTouchMove = this.#handleTouchMove.bind(this);
+        this.boundTouchEnd = this.#handleTouchEnd.bind(this);
         this.boundContextMenu = (evt) => evt.preventDefault();
         this.canvas.addEventListener("mousedown", this.boundMouseDown);
         this.canvas.addEventListener("mousemove", this.boundMoveMove);
         this.canvas.addEventListener("mouseup", this.boundMouseUp);
         this.canvas.addEventListener("mousewheel", this.boundMouseWheel);
+        this.canvas.addEventListener("touchstart", this.boundTouchStart);
+        this.canvas.addEventListener("touchmove", this.boundTouchMove);
+        this.canvas.addEventListener("touchend", this.boundTouchEnd);
         this.canvas.addEventListener("contextmenu", this.boundContextMenu);
     }
 
@@ -42,6 +49,9 @@ class Tree {
         this.canvas.removeEventListener("mousemove", this.boundMouseMove);
         this.canvas.removeEventListener("mouseup", this.boundMouseUp);
         this.canvas.removeEventListener("mousewheel", this.boundMouseWheel);
+        this.canvas.removeEventListener("touchstart", this.boundTouchStart);
+        this.canvas.removeEventListener("touchmove", this.boundTouchMove);
+        this.canvas.removeEventListener("touchend", this.boundTouchEnd);
         this.canvas.removeEventListener("contextmenu", this.boundContextMenu);
     }
 
@@ -57,6 +67,18 @@ class Tree {
             } 
         }
         else if(evt.button == 0) { // left click
+            let deltaY = this.scrollDeltaY;
+            // Consume Scroll-Up
+            if (evt.offsetX > this.canvas.width - 50 && evt.offsetY < 50) {
+                this.#scrollTree(- deltaY);
+                return;
+            }
+            // Consume Scroll-Down
+            if (evt.offsetX > this.canvas.width - 50 && evt.offsetY > this.canvas.height - 50) {
+                this.#scrollTree(deltaY);
+                return;
+            }
+
             if (this.hovered) {
                 //this.#selectPoint(this.hovered);
                 this.dragging = true;
@@ -80,10 +102,36 @@ class Tree {
     }
 
     #handleMouseWheel(evt) {
+        // Ignore all wheel events left of the tree plane
         if (this.getMouse(evt).x < -20) {
             return;
         }
-        this.offset.y -= evt.deltaY;
+        this.#scrollTree(evt.deltaY);
+    }
+
+    #handleTouchStart(evt) {
+        this.touch = new Point(evt.touches[0].clientX, evt.touches[0].clientY);
+    }
+
+    #handleTouchEnd(evt) {
+        this.touch = null;
+    }
+
+    #handleTouchMove(evt) {
+        // Ignore all wheel events left of the tree plane
+        //if (this.getMouse(evt).x < -20) {
+        //    return;
+        //}
+        if (!this.touch) {
+            return;
+        }
+        let touch = new Point(evt.changedTouches[0].clientX, evt.changedTouches[0].clientY);
+        this.#scrollTree(substract(this.touch, touch).y);
+        this.touch = touch;
+    }
+
+    #scrollTree(deltaY) {
+        this.offset.y -= deltaY;
         this.offset.y = Math.min(50, this.offset.y);
     }
 
@@ -147,6 +195,45 @@ class Tree {
         this.ctx.translate(this.offset.x, this.offset.y); // Starting position for the root node
         this.root.draw(ctx);
         this.ctx.restore();
+
+        let buttonFillStyle = "#69f";
+        this.ctx.save();
+        this.ctx.translate(this.canvas.width - 50, 10);
+        // Draw scroller buttons
+        this.ctx.beginPath();
+        this.ctx.fillStyle = buttonFillStyle;
+;
+        this.ctx.rect(0, 0, 40, 40);
+        this.ctx.fill();
+
+        this.ctx.beginPath();
+        this.ctx.fillStyle = "#ffffff";
+        this.ctx.moveTo(20, 15);
+        this.ctx.lineTo(30, 25);
+        this.ctx.lineTo(10, 25);
+        this.ctx.closePath();
+        this.ctx.fill();
+
+        this.ctx.restore();
+
+        this.ctx.save();
+        this.ctx.translate(this.canvas.width - 50, this.canvas.height - 50);
+        // Draw scroller buttons
+        this.ctx.beginPath();
+        this.ctx.fillStyle = buttonFillStyle;
+        this.ctx.rect(0, 0, 40, 40);
+        this.ctx.fill();
+
+        this.ctx.beginPath();
+        this.ctx.fillStyle = "#ffffff";
+        this.ctx.moveTo(20, 25);
+        this.ctx.lineTo(30, 15);
+        this.ctx.lineTo(10, 15);
+        this.ctx.closePath();
+        this.ctx.fill();
+
+        this.ctx.restore();
+        
     }
 }
 
