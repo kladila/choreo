@@ -136,7 +136,7 @@ class Tree {
         this.#scrollTree(substract(this.touch, touch).y);
         this.touch = touch;
 
-        //evt.preventDefault();
+        evt.preventDefault();
     }
 
     #scrollTree(deltaY) {
