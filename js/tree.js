@@ -111,7 +111,7 @@ class Tree {
 
     #handleTouchStart(evt) {
         let touch = this.getTouch(evt);
-        if (touch.x < -20) {
+        if (touch.x < this.offset.x - 20) {
             return;
         }
         this.touch = touch;
@@ -126,20 +126,22 @@ class Tree {
 
     #handleTouchMove(evt) {
         // Ignore all wheel events left of the tree plane
-        if (this.getTouch(evt).x < -20) {
+        if (this.getTouch(evt).x < this.offset.x - 20) {
             return;
         }
         if (!this.touch) {
             return;
         }
         let touch = this.getTouch(evt);
-        this.#scrollTree(substract(this.touch, touch).y);
+        let delta = substract(this.touch, touch)
+        this.#scrollTree(delta.y);
         this.touch = touch;
-
+        
         evt.preventDefault();
     }
 
     #scrollTree(deltaY) {
+        //console.info("Offset Y:" + this.offset.y + " - Delta Y: " + deltaY);
         this.offset.y -= deltaY;
         this.offset.y = Math.min(50, this.offset.y);
     }
@@ -186,12 +188,14 @@ class Tree {
         return choreoNode;
     }
 
+    // Calculate mouse position relative to moved tree (w/ offset)
     getMouse(evt) {
-        return new Point(evt.offsetX - this.offset.x, evt.offsetY - this.offset.y);
+        return substract(new Point(evt.offsetX, evt.offsetY), this.offset);
     }
 
+    // Calculate touch position relative to canvas (target)
     getTouch(evt) {
-        return new Point(evt.touches[0].clientX - evt.target.offsetLeft - this.offset.x, evt.touches[0].clientY - evt.target.offsetTop - this.offset.y);
+        return new Point(evt.touches[0].clientX - evt.target.offsetLeft, evt.touches[0].clientY - evt.target.offsetTop);
     }
 
     update(time) {
