@@ -43,9 +43,16 @@ class Player {
         }
         this.currentTime = time - this.startTime;
 
-        if (this.choreo.audioDelay != null) {
-            if (this.audio.paused && this.currentTime * 1000 >= this.choreo.audioDelay) {
-                this.audio.currentTime = this.currentTime - this.choreo.audioDelay / 1000;
+        if (this.audio.readyState) {
+            if (this.audio.paused) {
+                if (this.choreo.audioDelay != null) {
+                    if (this.currentTime * 1000 >= this.choreo.audioDelay) {
+                        this.audio.currentTime = this.currentTime - this.choreo.audioDelay / 1000;
+                    }
+                    else{
+                        skipPlay = true;
+                    }
+                }
                 if (!skipPlay) {
                     this.audio.play();
                 }
