@@ -1,5 +1,8 @@
 {
     "name":"Test",
+    "audio":"Input/Musik Black_or_White_kurz_2BL.mp3",
+    "audioDelay":0,
+    
     "dances":[
         {
             "name":"RB 1",
